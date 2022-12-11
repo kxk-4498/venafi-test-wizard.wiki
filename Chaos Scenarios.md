@@ -1,5 +1,3 @@
-# Chaos Scenarios #
-
 ## Network Chaos ##
 
 1. Inject network delay inside Kubernetes Cluster 
