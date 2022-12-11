@@ -1,4 +1,3 @@
-# Sequence Diagram #
 ## Shows all possible commands which can be given by a developer to our shell script. ##
 ## About choas scenarios: ##
 How chaos scenarios will work is that the developer will provide the parameters inside the issuer.yaml file and once it reaches our controller manager, it takes action based on the inputs written in the file. For example, if the developer wants to make the issuer sleep for X amount of time before signing the certificate, then it can pass that parameter as: 
