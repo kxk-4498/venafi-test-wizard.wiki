@@ -6,3 +6,5 @@ The goals of the project entail:
 * Laying the foundation for a testing platform that the community can continue to build upon. 
 
 # Architecture Diagram #
+
+![Architecture Diagram](https://github.com/Practicums/machine_identity_dsl/blob/main/diagrams/Machine%20Identities%20by%20Authorization%20vs%20Authentication.png)
