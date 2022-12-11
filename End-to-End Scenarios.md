@@ -1,6 +1,3 @@
-# Sequence Diagram for end to end scenarios #
-## What has been done so far: ##
-
 The team developed a configurable Chaos Issuer where chaotic scenarios and their parameters can be given inside the yaml file of the issuer or given as an command in the chaos issuer CLI. The Chaos Issuer will then sign the certificate based on the chaotic scenario it is deployed with.
 
 ## Question: ##
