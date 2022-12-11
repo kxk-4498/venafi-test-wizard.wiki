@@ -6,5 +6,8 @@ The goals of the project entail:
 * Laying the foundation for a testing platform that the community can continue to build upon. 
 
 # Architecture Diagram #
+![Architecture Diagram](https://user-images.githubusercontent.com/39900964/206936269-5530c34a-44e5-4637-b033-1690be946a7a.jpg)
 
-![Architecture Diagram](https://github.com/Practicums/machine_identity_dsl/blob/main/diagrams/Machine%20Identities%20by%20Authorization%20vs%20Authentication.png)
+
+# Steady Flow Diagram #
+![Steady Flow Diagram](https://user-images.githubusercontent.com/39900964/206936214-7dc426f6-56cc-4132-b687-c24c529c2f28.jpg)
