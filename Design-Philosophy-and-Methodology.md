@@ -35,7 +35,7 @@ Flow Chart explanation for Steady State:
 * The TLS specified in the ingress checks to see if the certificate for the domain exists.
 
 
-# End to End scenarios#
+# End to End scenarios #
 The team developed a configurable Chaos Issuer where chaotic scenarios and their parameters can be given inside the yaml file of the issuer or given as an command in the chaos issuer CLI. The Chaos Issuer will then sign the certificate based on the chaotic scenario it is deployed with.
 
 ## Question: ##
