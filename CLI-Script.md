@@ -2,6 +2,8 @@
 Our CLI script guides you in running the choas engineering tool including the basic setup of the cert-manager in your system
 
 Allowed Commands:
+
+## Setup ##
 1. To setup the cert-manager in your system
 ```sh
 chaos setup
