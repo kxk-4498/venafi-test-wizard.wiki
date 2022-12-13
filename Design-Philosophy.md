@@ -1,4 +1,3 @@
-# Design Philosophy #
 The vision for this project is to be the standard open-source testing tool for cert-manager deployments adopted by the Kubernetes community.
 
 The goals of the project entail:

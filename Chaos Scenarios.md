@@ -1,24 +1,5 @@
 ## Network Chaos ##
-
-1. Inject network delay inside Kubernetes Cluster 
-> This test will simulate network delays between the pod Cert-manager runs on and the pod the certificate needs to renew. The user can set the network latency value , latency offset (allow the latency to fluctuate) and the duration of the test.
-
-> A sample configuration file sets the network delay to 1000ms is shown below
-```
-apiVersion: self-signed-issuer.chaos.ch/v1alpha1
-kind: ChaosIssuer
-metadata:
-  name: chaosissuer-scenario2
-spec:
-  selfSigned: {}
-  Scenarios:
-    sleepDuration: "0"
-    Scenario1: "False"
-    Scenario2: "False"
-	networkDelay: "1000" 
-```
-
-2. Inject packet loss inside Kubernets Cluster
+ Inject packet loss inside Kubernets Cluster
 > This test will simulate packet loss between the pod Cert-manager runs on and the pod the certificate needs to renew. The user can set perecntage of packet loss  and the duration of the test.
 
 > A sample configuration file sets the packet loss percentage to 50 percet is shown below
