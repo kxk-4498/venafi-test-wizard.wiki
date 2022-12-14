@@ -13,9 +13,9 @@ Explanation for Architecture Diagram:
 
 * CHAOS CONTROLLER MANAGER controls the deployment of PODs inside Kubernetes NODE.
 
-* There are 3 pods in the Kubernetes environment, the pod contains the Chaos Issuer, the pod contains the test application and the pod with Cert-manager runs on. 
+* There are 3 pods in the Kubernetes environment, One for the Chaos Issuer, the second pod contains the test application, and the third pod on which the Cert-manager runs. 
 
-* PORMETHEUS collects the logs from the three pods and generate a report to CHAOS CLI.
+* PROMETHEUS collects the logs from the three pods and generates a report to CHAOS CLI.
 
 # Steady Flow Diagram #
 
@@ -23,29 +23,29 @@ Explanation for Architecture Diagram:
 
 Flow Chart explanation for Steady State:
 
-* On the chaos cli, the user enters the command to deploy the certificate which in turns triggers the script to run the certificate.yaml file.
+* On the chaos cli, the user enters the command to deploy the certificate which in turn triggers the script to run the certificate.yaml file.
 
-* This causes cert-manager to generate the CSR to the issuer.
+* This causes the cert-manager to generate the CSR for the issuer.
 
 * Once the certificate is signed by the issuer, it is stored in the secret specified in the certificate.yaml file.
 
-* The user then issues the command to deploy the application, service and ingress.
+* The user then issues the command to deploy the application, service, and ingress.
 
 * The TLS specified in the ingress checks to see if the certificate for the domain exists.
 
 
-# End to End scenarios #
-The team developed a configurable Chaos Issuer where chaotic scenarios and their parameters can be given inside the yaml file of the issuer or given as an command in the chaos issuer CLI. The Chaos Issuer will then sign the certificate based on the chaotic scenario it is deployed with.
+# End-to-End scenarios #
+The team developed a configurable Chaos Issuer where chaotic scenarios and their parameters can be given inside the yaml file of the issuer or can be given as a command in the chaos issuer CLI. The Chaos Issuer will then sign the certificate based on the chaotic scenario it is deployed with.
 
 ## An example of end-to-end scenarios: ##
-1. Launch the base scenario working with our Chaos Issuer with all the chaotic scenario flags turned off and issue a certificate which can be used by the application. Say for example, a certificate with duration of 1 hour and a renewal time of 30 mins.
-2. Now, the developer wants to launch a chaos scenario and deploys an issuer with the chaotic scenario flag set. For example, the issuer sleeps for X amount of time. **NOTE:** The end scenario script will get triggered and will be get ready to cause the end scenario to take place for issuer sleeping.
-3. Now when the certificate attempts to renew, it hits the Chaos Issuer with the specfic chaos scenario flag set. If the chaos scenario selected was, say an issuer that delays the certificate signing process by 1 hour, the renewal attempt is made with 30 minutes left to expiry. If the Chaos Issuer sleeps for 1 hour, this would essentially mean the certificate signing process will not get finished before the certificate expires. **NOTE:** In order to speed up this part, the end scenario script will force renewal of the certificate.
+1. Launch the base scenario working with our Chaos Issuer with all the chaotic scenario flags turned off and issue a certificate that can be used by the application. For example, a certificate with a duration of 1 hour and a renewal time of 30 mins.
+2. Now, the developer wants to launch a chaos scenario and deploys an issuer with the chaotic scenario flag set. For example, the issuer sleeps for X amount of time. **NOTE:** The end scenario script will get triggered and will be getting ready to cause the end scenario to take place for issuer sleeping.
+3. Now when the certificate attempts to renew, it hits the Chaos Issuer with the specific chaos scenario flag set. If the chaos scenario selected was an issuer that delays the certificate signing process by 1 hour, the renewal attempt is made with 30 minutes left to expiry. If the Chaos Issuer sleeps for 1 hour, this would essentially mean the certificate signing process will not get finished before the certificate expires. **NOTE:** To speed up this part, the end scenario script will force the renewal of the certificate.
 4. This causes the application to no longer work in a secure manner as the certificate is now expired.
-5. The end scenario script perodically parses the various logs and creates a final report depicting the various scenarios that happened and the chain of events which led to failure.
-6. This report can be viewed by the developer to understand the whole scenario and the end result.
+5. The end scenario script periodically parses the various logs and creates a final report depicting the various scenarios and the chain of events that led to failure.
+6. This report can be viewed by the developer to understand the whole scenario and the result.
 
-## Sequence Diagram from step 2 of the end to end scenario given above: ##
+## Sequence Diagram from step 2 of the end-to-end scenario given above: ##
 
 ```mermaid
 sequenceDiagram
