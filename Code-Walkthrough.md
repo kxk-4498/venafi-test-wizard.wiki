@@ -18,7 +18,7 @@ In this section, we will be going over key components of the Chaos Issuer. By th
 ## `Venafi-test-wizard/controllers` ##
 > This directory contains the code for the Chaos Controller Manager.
 
-> `certificaterequest_controller.go` is used to interact with incomming certificate requests from cert-manager.
+> `certificaterequest_controller.go` is used to interact with incoming certificate requests from the cert-manager.
 
 > `chaosissuer_controller.go` is used to interact with the Chaos Issuer and controls the certificate issuing process.
 
