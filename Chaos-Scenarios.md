@@ -1,8 +1,8 @@
 ## Network Chaos ##
- Inject packet loss inside Kubernets Cluster
-> This test will simulate packet loss between the pod Cert-manager runs on and the pod the certificate needs to renew. The user can set perecntage of packet loss  and the duration of the test.
+ Inject packet loss inside Kubernetes Cluster
+> This test will simulate packet loss between the pod Cert-manager runs on and the pod the certificate needs to renew. The user can set the percentage of packet loss and the duration of the test.
 
-> A sample configuration file sets the packet loss percentage to 50 percet is shown below
+> A sample configuration file sets the packet loss percentage to 50% is shown below
 ```
 apiVersion: self-signed-issuer.chaos.ch/v1alpha1
 kind: ChaosIssuer
@@ -19,13 +19,13 @@ spec:
 ```
 
 ## CertificateRequest Controller Chaos ##
-A normal functining CertificateRequest Controller will watch for CertificateRequest resources and attempt to sign their attached certificate signing requests (CSR). 
+A normal functioning CertificateRequest Controller will watch for CertificateRequest resources and attempt to sign their attached certificate signing requests (CSR). 
 
-In the Chaos Issuer, the CertificateRequest Controller will function in a abnormal way and bring chaos into the certificate issuing process
+In the Chaos Issuer, the CertificateRequest Controller will function in an abnormal way and bring chaos into the certificate issuing process
 
-1. Issue the CertificateRequest using a Issuer that does not belong to the request's group.
+1. Issue the CertificateRequest using an Issuer that does not belong to the request's group.
 
-> This test will disable the code that checks whether the issuer's group matches the request's group. The issuer will accept all incomming requests without checking its group. The user can manually set the issuer's group to be anything different from the request's group.
+> This test will disable the code that checks whether the issuer's group matches the request's group. The issuer will accept all incoming requests without checking its group. The user can manually set the issuer's group to be anything different from the request's group.
 
 ```
 	// Ignore CertificateRequest if issuerRef doesn't match our group
@@ -34,7 +34,7 @@ In the Chaos Issuer, the CertificateRequest Controller will function in a abnorm
 		return ctrl.Result{}, nil
 	}
 ```
-> A sample configuration file enables this test is shown below
+> A sample configuration file that enables this test is shown below
 ```
 apiVersion: self-signed-issuer.chaos.ch/v1alpha1
 kind: ChaosIssuer
@@ -50,7 +50,7 @@ spec:
 
 2. Set `Ready = Signed` when CertificateRequest has been denied
 
->This test disabled the below code blocks and forces denied CertificateRequests to be signed.
+>This test disabled the below code blocks and forced denied CertificateRequests to be signed.
 ```
 	// If CertificateRequest has been denied, mark the CertificateRequest as
 	// Ready=Denied and set FailureTime if not already.
@@ -82,7 +82,7 @@ spec:
 	setReadyCondition(cmmeta.ConditionTrue, cmapi.CertificateRequestReasonIssued, "Signed")
 	return ctrl.Result{}, nil
 ```
-> A sample configuration file enables this test is shown below
+> A sample configuration file that enables this test is shown below
 ```
 apiVersion: self-signed-issuer.chaos.ch/v1alpha1
 kind: ChaosIssuer
@@ -98,9 +98,9 @@ spec:
 
 3. Force the controller to sleep periodically
 
-> The controller will stop responding incomming and outgoing requests during sleep time. User can set the interval between sleeps and the duration of each sleep. 
+> The controller will stop responding incoming and outgoing requests during sleep time. Users can set the interval between periods of sleep and the duration of each sleep. 
 
-> A sample configuration file sets sleep duration to 10 second is shown below
+> A sample configuration file sets sleep duration to 10 seconds is shown below
 ```
 apiVersion: self-signed-issuer.chaos.ch/v1alpha1
 kind: ChaosIssuer
@@ -127,11 +127,11 @@ spec:
 
 
 ## Implementation  ##
-Our chaos issuer is build on top of Cert-manager's sample external issuer https://github.com/cert-manager/sample-external-issuer.git
+Our chaos issuer is built on top of Cert-manager's sample external issuer https://github.com/cert-manager/sample-external-issuer.git
 
 We added several CRDs into Kubernetes to support our Test Wizzard, the code can be found in `Venafi-test-wizard/api/v1alpha1/chaosissuer_types.go`. The code below shows how our CRDs are defined. 
 
-A new struct called `ChaosScenarios` is defined to hold our chaos scenarios. `ChaosScenarios` contains three variables: `SleepDuration`, `Scenario1` and `Scenario2`. `SleepDuration` takes an integer while `Scenario1` and `Scenario2` take a boolean value. `ChaosScenarios` is then passed into `ChaosIssuerSpec` to support our yaml configurations.
+A new struct called `ChaosScenarios` is defined to hold our chaos scenarios. `ChaosScenarios` contains three variables: `SleepDuration`, `Scenario1`, and `Scenario2`. `SleepDuration` takes an integer while `Scenario1` and `Scenario2` take a boolean value. `ChaosScenarios` is then passed into `ChaosIssuerSpec` to support our yaml configurations.
 ```
 // Code from ./api/v1alpha1/chaosissuer_types.go
 
@@ -148,7 +148,7 @@ type ChaosScenarios struct {
 }
 ```
 
-The code for our chaos scenarois can be found in `Venafi-test-wizard/controllers/certificaterequest_controller.go`.
+The code for our chaos scenario can be found in `Venafi-test-wizard/controllers/certificaterequest_controller.go`.
 
 The code shown below fetches the values inside the yaml file passed in and stores them in an object called `chaosIssuer`.
 
@@ -176,7 +176,7 @@ func (r *CertificateRequestReconciler) Reconcile(ctx context.Context, req ctrl.R
 
 This block of codes extracts the CertificateRequest Controller Chaos values from `chaosIssuer` and stores them in two local variables called `csr1` and `csr2`.
 
-Scenario 1: when issuer doesn't belong to request group.
+Scenario 1: when the issuer doesn't belong to the request group.
 
 Scenario 2: Set Ready = Signed when CertificateRequest has been denied
 ```
@@ -192,7 +192,7 @@ Scenario 2: Set Ready = Signed when CertificateRequest has been denied
 	}
 
 ```
-The code below checks the whether `csr1` is set to True. If `csr1` is set to True, the code will omit the request group and issuer group check and issue the certificate anyway.
+The code below checks whether `csr1` is set to True. If `csr1` is set to True, the code will omit the request group and issuer group check and issue the certificate anyway.
 
 ```
 	// Check the CertificateRequest's issuerRef and if it does not match the api
@@ -205,7 +205,7 @@ The code below checks the whether `csr1` is set to True. If `csr1` is set to Tru
 		}
 	}
 ```
-The code below checks the whether `csr2` is set to True. If `csr2` is set to True, the code will always set Ready = Signed when CertificateRequest has been denied.
+The code below checks whether `csr2` is set to True. If `csr2` is set to True, the code will always set Ready = Signed when CertificateRequest has been denied.
 ```
 	//requestShouldBeProcessed is function given below to check for different conditions of Certificate Request
 	log.V(4).Info("Scenario2 check if value csr1 is True. csr2:%t", csr2)
@@ -217,7 +217,7 @@ The code below checks the whether `csr2` is set to True. If `csr2` is set to Tru
 	}
 ```
 
-The code below fetches the sleep time from `chaosIssuer` and cast the value into a integer called `globalSleepDuration`. Then the code will manually sleep for x secondes based on `globalSleepDuration`. 
+The code below fetches the sleep time from `chaosIssuer` and cast the value into an integer called `globalSleepDuration`. Then the code will manually sleep for x seconds based on `globalSleepDuration`. 
 ```
 	globalSleepDuration, err = strconv.Atoi(chaosIssuer.Spec.Scenarios.SleepDuration)
 	if err != nil {
