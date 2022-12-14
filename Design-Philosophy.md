@@ -13,7 +13,7 @@ Explanation for Architecture Diagram:
 
 * CHAOS CONTROLLER MANAGER controls the deployment of PODs inside Kubernetes NODE.
 
-* There are 3 pods in the Kubernetes enviroment, the pod contians the Chaos Issuer, the pod contains the test application and the pod with Cert-manager runs on. 
+* There are 3 pods in the Kubernetes environment, the pod contains the Chaos Issuer, the pod contains the test application and the pod with Cert-manager runs on. 
 
 * PORMETHEUS collects the logs from the three pods and generate a report to CHAOS CLI.
 
